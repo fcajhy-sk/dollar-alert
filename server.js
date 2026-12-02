@@ -1,6 +1,7 @@
 // =============================================================
 //  달러 환율 알림 서버 (ntfy 푸시)
-//  실행:  node server.js
+//  PC에서 계속 켜두기:  node server.js
+//  GitHub Actions용(한 번 확인하고 종료):  node server.js --once
 //  필요:  Node.js 18 이상 (추가 설치 패키지 없음)
 // =============================================================
 
@@ -10,16 +11,16 @@ const path = require("path");
 // ------------------- ① 설정 (여기만 고치면 됩니다) -------------------
 const CONFIG = {
   // ntfy 앱에서 구독한 토픽 이름 (남이 못 맞히게 길게!)
-  ntfyTopic: "fcajhy",
+  ntfyTopic: "dollar-npem3rgb",
 
-  // 몇 초마다 환율을 확인할지
+  // 몇 초마다 환율을 확인할지 (PC에서 계속 켜둘 때만 사용)
   checkEverySec: 60,
 
   // ── 7스플릿 설정 ──
   split: {
     enabled: true,
-    firstBuy: 1400,   // 1번 슬롯 매수 환율
-    step: 10,         // 슬롯 간 간격 (원): 1400, 1390, 1380 ...
+    firstBuy: 1325,   // 1번 슬롯 매수 환율
+    step: 10,         // 슬롯 간 간격 (원): 1325, 1315, 1305 ...
     slots: 7,         // 슬롯 개수
     profit: 10,       // 매수가 + 이만큼 오르면 매도 알림
   },
@@ -27,8 +28,8 @@ const CONFIG = {
   // ── 목표 환율 알림 ──
   // above: 이 값 이상 오르면 / below: 이 값 이하로 내려가면
   targets: [
-    { price: 1450, dir: "above" },
-    { price: 1350, dir: "below" },
+    { price: 1350, dir: "above" },
+    { price: 1300, dir: "below" },
   ],
 
   // ── 급변동 알림 ──
@@ -175,8 +176,14 @@ async function tick() {
 module.exports = { evaluate, CONFIG };
 
 if (require.main === module) {
-  console.log("💵 달러 환율 알림 서버 시작! (끄려면 Ctrl + C)");
-  notify("알림 서버 시작", "이제 환율을 지켜볼게요 👀", 2);
-  tick();
-  setInterval(tick, CONFIG.checkEverySec * 1000);
+  if (process.argv.includes("--once")) {
+    // GitHub Actions용: 한 번 확인하고 바로 종료 (시작 알림도 보내지 않음)
+    tick().then(() => process.exit(0));
+  } else {
+    // PC용: 계속 켜두고 주기적으로 확인
+    console.log("💵 달러 환율 알림 서버 시작! (끄려면 Ctrl + C)");
+    notify("알림 서버 시작", "이제 환율을 지켜볼게요 👀", 2);
+    tick();
+    setInterval(tick, CONFIG.checkEverySec * 1000);
+  }
 }
