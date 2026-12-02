@@ -11,7 +11,8 @@ const path = require("path");
 // ------------------- ① 설정 (여기만 고치면 됩니다) -------------------
 const CONFIG = {
   // ntfy 앱에서 구독한 토픽 이름 (남이 못 맞히게 길게!)
-  ntfyTopic: "dollar-npem3rgb",
+  // 공개 저장소에 올릴 땐 토픽을 코드에 쓰지 말고 환경변수(GitHub Secret)로 넘깁니다
+  ntfyTopic: process.env.NTFY_TOPIC || "",
 
   // 몇 초마다 환율을 확인할지 (PC에서 계속 켜둘 때만 사용)
   checkEverySec: 60,
