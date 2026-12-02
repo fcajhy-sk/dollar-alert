@@ -1,41 +1,16 @@
-name: 달러 환율 알림
+name: dollar-alert
 
 on:
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
 
-permissions:
-  contents: read
-
-concurrency:
-  group: dollar-alert
-  cancel-in-progress: false
-
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
-
-      - uses: actions/cache/restore@v4
-        with:
-          path: state.json
-          key: state-${{ github.run_id }}
-          restore-keys: state-
-
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-
-      - name: 환율 확인 + 알림
-        run: node server.js --once
-        env:
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-
-      - uses: actions/cache/save@v4
-        if: always() && hashFiles('state.json') != ''
-        with:
-          path: state.json
-          key: state-${{ github.run_id }}-${{ github.run_attempt }}
+          node-version: 20
+      - run: node server.js
