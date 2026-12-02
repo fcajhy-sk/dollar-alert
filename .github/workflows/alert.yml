@@ -22,6 +22,8 @@ jobs:
         with:
           node-version: 20
       - run: node server.js --once
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
       - name: Save state
         run: |
           git config user.name "dollar-bot"
