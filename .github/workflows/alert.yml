@@ -24,7 +24,10 @@ jobs:
           path: state.json
           key: dollar-state-${{ github.run_id }}
           restore-keys: dollar-state-
-
+      - name: 테스트 알림
+        run: 'curl --fail-with-body -d "GitHub test OK" "https://ntfy.sh/$NTFY_TOPIC"'
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
       - name: 환율 확인
         run: node server.js --once
         env:
