@@ -1,12 +1,7 @@
-name: dollar-alert
+name: 달러 알림
 
 on:
-  schedule:
-    - cron: "*/5 * * * *"
   workflow_dispatch:
-
-permissions:
-  contents: write
 
 concurrency:
   group: dollar-alert
@@ -17,16 +12,26 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
-      - run: node server.js --once
+          node-version: 22
+
+      - name: 이전 상태 불러오기
+        uses: actions/cache/restore@v4
+        with:
+          path: state.json
+          key: dollar-state-${{ github.run_id }}
+          restore-keys: dollar-state-
+
+      - name: 환율 확인
+        run: node server.js --once
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-      - name: Save state
-        run: |
-          git config user.name "dollar-bot"
-          git config user.email "dollar-bot@users.noreply.github.com"
-          git add state.json
-          git diff --cached --quiet || (git commit -m "update state" && git push)
+
+      - name: 상태 저장
+        uses: actions/cache/save@v4
+        with:
+          path: state.json
+          key: dollar-state-${{ github.run_id }}-${{ github.run_attempt }}
