@@ -29,6 +29,7 @@ jobs:
         run: node server.js --once
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          FIRST_BUY: ${{ vars.FIRST_BUY }}
 
       - name: 상태 저장
         uses: actions/cache/save@v5
