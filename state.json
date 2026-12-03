@@ -1,16 +1,18 @@
 {
-  "slots": {},
+  "slots": {
+    "1": "holding"
+  },
   "targetsFired": {
     "above-1350": false,
     "below-1300": false
   },
   "history": [
     {
-      "t": 1796254853561,
-      "p": 1325.31
+      "t": 1796262045618,
+      "p": 1321.78
     }
   ],
   "lastSpikeAt": 0,
-  "lastRate": 1325.31,
-  "lastCheck": "2026-12-02T23:40:53.561Z"
+  "lastRate": 1321.78,
+  "lastCheck": "2026-12-03T01:40:45.618Z"
 }
