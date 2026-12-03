@@ -20,7 +20,7 @@ const CONFIG = {
   // ── 7스플릿 설정 ──
   split: {
     enabled: true,
-    firstBuy: 1325,   // 1번 슬롯 매수 환율
+    firstBuy: Number(process.env.FIRST_BUY) || 1325, // 1번 슬롯 매수 환율
     step: 10,         // 슬롯 간 간격 (원): 1325, 1315, 1305 ...
     slots: 7,         // 슬롯 개수
     profit: 10,       // 매수가 + 이만큼 오르면 매도 알림
